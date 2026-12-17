@@ -1,297 +1,714 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Merenda Escolar</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merenda Escolar</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
 
-    body {
-      background: #f4f8f4;
-      color: #26332a;
-      transition: 0.3s;
-    }
+body {
+  background: #f1f7f2;
+  color: #26332a;
+  transition: .3s;
+}
 
-    header {
-      background: #198754;
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-    }
+header {
+  background: #198754;
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+}
 
-    header h1 {
-      font-size: 30px;
-      margin-bottom: 8px;
-    }
+header h1 { font-size: 30px; }
+header p { margin-top: 8px; }
 
-    header p {
-      font-size: 15px;
-    }
+.topo {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px;
+}
 
-    .topo {
-      display: flex;
-      justify-content: flex-end;
-      padding: 12px 20px;
-    }
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 15px;
+}
 
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 8px;
-      padding: 11px 16px;
-      font-size: 15px;
-    }
+button:hover { opacity: .85; }
 
-    .tema {
-      background: #26332a;
-      color: white;
-    }
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 15px;
+}
 
-    main {
-      max-width: 950px;
-      margin: 25px auto;
-      padding: 15px;
-    }
+.card {
+  background: white;
+  padding: 22px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #00000012;
+}
 
-    .escola {
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      text-align: center;
-      margin-bottom: 25px;
-      box-shadow: 0 2px 8px #00000012;
-    }
+h2 {
+  color: #198754;
+  margin-bottom: 16px;
+}
 
-    .logo {
-      width: 85px;
-      height: 85px;
-      border: 2px dashed #198754;
-      border-radius: 50%;
-      margin: 0 auto 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #198754;
-      font-size: 13px;
-    }
+h3 { margin-bottom: 10px; }
 
-    h2 {
-      color: #198754;
-      margin-bottom: 15px;
-    }
+p { line-height: 1.5; }
 
-    .turnos, .acessos, .informacoes {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 15px;
-      margin-bottom: 30px;
-    }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 14px;
+}
 
-    .cartao {
-      background: white;
-      padding: 22px;
-      border-radius: 12px;
-      text-align: center;
-      box-shadow: 0 2px 8px #00000012;
-    }
+.opcao {
+  border: 1px solid #d9e6dc;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 12px;
+  background: #fff;
+}
 
-    .cartao h3 {
-      margin-bottom: 10px;
-      color: #198754;
-    }
+.opcao button, .principal {
+  background: #198754;
+  color: white;
+  width: 100%;
+  margin-top: 10px;
+}
 
-    .cartao p {
-      font-size: 14px;
-      margin-bottom: 15px;
-    }
+.secundario {
+  background: #e5f4e9;
+  color: #176b3e;
+}
 
-    .cartao button {
-      background: #198754;
-      color: white;
-      width: 100%;
-    }
+.perigo {
+  background: #b83232;
+  color: white;
+}
 
-    .cartao button:hover {
-      background: #116b40;
-    }
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
 
-    .secao {
-      margin-bottom: 30px;
-    }
+textarea { min-height: 90px; }
 
-    .aviso {
-      background: #e5f4e9;
-      padding: 18px;
-      border-radius: 10px;
-      margin-bottom: 15px;
-    }
+.aviso {
+  background: #e5f4e9;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
 
-    footer {
-      background: #198754;
-      color: white;
-      text-align: center;
-      padding: 20px;
-      margin-top: 35px;
-    }
+.oculto { display: none; }
 
-    body.escuro {
-      background: #17231b;
-      color: #f1f1f1;
-    }
+.navegacao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
 
-    body.escuro .cartao,
-    body.escuro .escola {
-      background: #26372b;
-      color: white;
-    }
+.navegacao button {
+  background: #198754;
+  color: white;
+}
 
-    body.escuro h2,
-    body.escuro .cartao h3 {
-      color: #78d69a;
-    }
+.resultado {
+  padding: 15px;
+  border-bottom: 1px solid #ddd;
+}
 
-    body.escuro .aviso {
-      background: #304c39;
-    }
+footer {
+  background: #198754;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
 
-    @media (max-width: 500px) {
-      header h1 {
-        font-size: 24px;
-      }
-    }
-  </style>
+body.escuro {
+  background: #17231b;
+  color: white;
+}
+
+body.escuro .card,
+body.escuro .opcao {
+  background: #26372b;
+  color: white;
+  border-color: #405c48;
+}
+
+body.escuro input,
+body.escuro select,
+body.escuro textarea {
+  background: #26372b;
+  color: white;
+}
+
+body.escuro .aviso {
+  background: #304c39;
+}
+
+body.escuro h2 { color: #78d69a; }
+
+@media(max-width:500px) {
+  header h1 { font-size: 24px; }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>🍎 Merenda Escolar</h1>
-    <p>Participação e alimentação para nossa comunidade escolar</p>
-  </header>
+<header>
+  <h1>🍎 Merenda Escolar</h1>
+  <p>Participação e alimentação para nossa comunidade escolar</p>
+</header>
 
-  <div class="topo">
-    <button class="tema" onclick="mudarTema()">
-      🌙 Alterar tema
+<div class="topo">
+  <button class="secundario" onclick="mudarTema()">
+    🌙 Alterar tema
+  </button>
+</div>
+
+<main>
+
+<!-- INÍCIO -->
+<section id="inicio">
+
+  <div class="card" style="text-align:center">
+    <h2>🏫 Nome da Escola</h2>
+    <p>Bem-vindo ao sistema de organização da merenda escolar!</p>
+    <p>Escolha sua área de acesso abaixo.</p>
+  </div>
+
+  <div class="card">
+    <h2>Identificação</h2>
+
+    <label>Seu nome ou identificação de demonstração:</label>
+    <input id="nome" placeholder="Digite seu nome">
+
+    <label>Qual é sua categoria?</label>
+    <select id="categoria">
+      <option value="">Selecione</option>
+      <option value="Aluno">Aluno</option>
+      <option value="Professor">Professor</option>
+      <option value="Funcionário">Funcionário</option>
+      <option value="Merendeira">Merendeira</option>
+      <option value="Administrador">Administrador</option>
+    </select>
+
+    <label>Seu turno:</label>
+    <select id="turno">
+      <option value="">Selecione</option>
+      <option value="Manhã">Manhã</option>
+      <option value="Tarde">Tarde</option>
+    </select>
+
+    <button class="principal" onclick="entrar()">
+      Entrar no sistema
+    </button>
+
+    <div id="erro" class="aviso oculto"></div>
+  </div>
+
+  <div class="card">
+    <h2>Informações públicas</h2>
+    <div class="grid">
+      <button class="principal" onclick="publico('Manhã')">
+        ☀️ Resultados da manhã
+      </button>
+      <button class="principal" onclick="publico('Tarde')">
+        🌤️ Resultados da tarde
+      </button>
+    </div>
+  </div>
+
+</section>
+
+<!-- PAINEL DO USUÁRIO -->
+<section id="painel" class="oculto">
+
+  <div class="card">
+    <h2 id="boasVindas"></h2>
+    <p id="informacaoUsuario"></p>
+    <button class="secundario" onclick="voltar()">Sair da área</button>
+  </div>
+
+  <div id="areaVotacao" class="oculto">
+    <div class="card">
+      <h2>🗳️ Votação da próxima semana</h2>
+      <p>Escolha uma opção para cada dia de aula.</p>
+      <div class="aviso">
+        Você poderá escolher apenas uma opção por dia.
+        A regra de não repetir a merenda da semana anterior
+        será aplicada na versão conectada ao banco de dados.
+      </div>
+      <div id="diasVotacao"></div>
+    </div>
+  </div>
+
+  <div id="areaMerendeira" class="oculto">
+    <div class="card">
+      <h2>🍲 Painel das merendeiras</h2>
+      <p>Consulte o cardápio decidido pela escola.</p>
+      <div id="cardapioMerendeira"></div>
+    </div>
+
+    <div class="card">
+      <h2>Alteração de merenda</h2>
+      <label>Dia da alteração:</label>
+      <select id="diaAlteracao">
+        <option>Segunda-feira</option>
+        <option>Terça-feira</option>
+        <option>Quarta-feira</option>
+        <option>Quinta-feira</option>
+        <option>Sexta-feira</option>
+      </select>
+
+      <label>Nova merenda:</label>
+      <input id="novaMerenda" placeholder="Nome da merenda">
+
+      <label>Motivo da substituição:</label>
+      <textarea id="motivo" placeholder="Explique o motivo"></textarea>
+
+      <button class="principal" onclick="substituir()">
+        Registrar substituição
+      </button>
+    </div>
+  </div>
+
+  <div id="areaAdmin" class="oculto">
+
+    <div class="card">
+      <h2>🔐 Administração</h2>
+      <p>Painel demonstrativo de administração.</p>
+      <div class="aviso">
+        Os controles abaixo ainda não possuem autenticação real.
+        Não utilize esta versão para administrar dados reais da escola.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📅 Calendário escolar</h2>
+      <label>Dia sem aula:</label>
+      <select id="diaSemAula">
+        <option>Segunda-feira</option>
+        <option>Terça-feira</option>
+        <option>Quarta-feira</option>
+        <option>Quinta-feira</option>
+        <option>Sexta-feira</option>
+      </select>
+      <label>Motivo:</label>
+      <input id="motivoSemAula" placeholder="Ex.: Feriado">
+      <button class="principal" onclick="registrarFeriado()">
+        Registrar dia sem aula
+      </button>
+      <div id="listaFeriados"></div>
+    </div>
+
+    <div class="card">
+      <h2>📋 Consultar votação</h2>
+      <button class="principal" onclick="mostrarVotos()">
+        Consultar resultados internos
+      </button>
+      <div id="dadosVotos"></div>
+    </div>
+
+    <div class="card">
+      <h2>⚙️ Manutenção</h2>
+      <p>Apaga os dados de demonstração deste navegador.</p>
+      <button class="perigo" onclick="limparDados()">
+        Limpar dados de demonstração
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- RESULTADOS PÚBLICOS -->
+<section id="areaPublica" class="oculto">
+
+  <div class="card">
+    <h2 id="tituloPublico">📋 Resultados públicos</h2>
+    <div id="resultadosPublicos"></div>
+    <button class="secundario" onclick="voltar()">
+      Voltar ao início
     </button>
   </div>
 
-  <main>
+</section>
 
-    <section class="escola">
-      <div class="logo">LOGOTIPO</div>
-      <h2>Nome da Escola</h2>
-      <p>Bem-vindo ao nosso sistema de merenda escolar!</p>
-      <p><small>O nome e o logotipo serão adicionados depois.</small></p>
-    </section>
+</main>
 
-    <section class="secao">
-      <h2>1. Escolha seu turno</h2>
+<footer>
+  <p>🍎 Merenda Escolar</p>
+  <p>Sistema de organização da alimentação escolar</p>
+</footer>
 
-      <div class="turnos">
-        <div class="cartao">
-          <h3>☀️ Manhã</h3>
-          <p>Acesso ao turno da manhã.</p>
-          <button onclick="escolherTurno('Manhã')">
-            Entrar no turno
-          </button>
-        </div>
+<script>
 
-        <div class="cartao">
-          <h3>🌤️ Tarde</h3>
-          <p>Acesso ao turno da tarde.</p>
-          <button onclick="escolherTurno('Tarde')">
-            Entrar no turno
-          </button>
-        </div>
-      </div>
+// DADOS
+const dias = [
+  "Segunda-feira",
+  "Terça-feira",
+  "Quarta-feira",
+  "Quinta-feira",
+  "Sexta-feira"
+];
 
-      <div class="aviso" id="turnoEscolhido">
-        Primeiro, escolha seu turno.
-      </div>
-    </section>
+const opcoes = [
+  ["Arroz com frango", "Sopa de legumes", "Macarronada"],
+  ["Arroz com carne", "Cuscuz com ovos", "Canja"],
+  ["Feijão com arroz", "Mingau", "Bolo com fruta"],
+  ["Macarronada", "Arroz com peixe", "Sopa"],
+  ["Galinhada", "Cuscuz", "Arroz com carne"]
+];
 
-    <section class="secao">
-      <h2>2. Áreas de acesso</h2>
+let usuario = {};
+let turnoAtual = "";
 
-      <div class="acessos">
-        <div class="cartao">
-          <h3>🎒 Alunos</h3>
-          <p>Acesso às votações e à merenda.</p>
-          <button onclick="abrirArea('Alunos')">Acessar</button>
-        </div>
+function ler(chave, padrao) {
+  try {
+    return JSON.parse(localStorage.getItem(chave)) ?? padrao;
+  } catch {
+    return padrao;
+  }
+}
 
-        <div class="cartao">
-          <h3>👩‍🏫 Professores e funcionários</h3>
-          <p>Acesso às votações e consultas.</p>
-          <button onclick="abrirArea('Professores e funcionários')">Acessar</button>
-        </div>
+function gravar(chave, valor) {
+  localStorage.setItem(chave, JSON.stringify(valor));
+}
 
-        <div class="cartao">
-          <h3>🍲 Merendeiras</h3>
-          <p>Consulta e atualização do cardápio.</p>
-          <button onclick="abrirArea('Merendeiras')">Acessar</button>
-        </div>
+// TEMA
+function mudarTema() {
+  document.body.classList.toggle("escuro");
+  localStorage.setItem(
+    "temaMerenda",
+    document.body.classList.contains("escuro") ? "escuro" : "claro"
+  );
+}
 
-        <div class="cartao">
-          <h3>🔐 Administradores</h3>
-          <p>Gerenciamento do sistema escolar.</p>
-          <button onclick="abrirArea('Administradores')">Acessar</button>
-        </div>
-      </div>
-    </section>
+if (localStorage.getItem("temaMerenda") === "escuro") {
+  document.body.classList.add("escuro");
+}
 
-    <section class="secao">
-      <h2>3. Informações públicas</h2>
+// ENTRADA
+function entrar() {
+  const nome = document.getElementById("nome").value.trim();
+  const categoria = document.getElementById("categoria").value;
+  const turno = document.getElementById("turno").value;
 
-      <div class="informacoes">
-        <div class="cartao">
-          <h3>📋 Resultados</h3>
-          <p>Consulte a merenda escolhida.</p>
-          <button onclick="abrirArea('Resultados públicos')">Consultar</button>
-        </div>
+  if (!nome || !categoria || !turno) {
+    const erro = document.getElementById("erro");
+    erro.textContent = "Preencha seu nome, categoria e turno.";
+    erro.classList.remove("oculto");
+    return;
+  }
 
-        <div class="cartao">
-          <h3>📅 Calendário escolar</h3>
-          <p>Veja eventos e dias sem aula.</p>
-          <button onclick="abrirArea('Calendário escolar')">Consultar</button>
-        </div>
+  usuario = { nome, categoria, turno };
+  abrirPainel();
+}
 
-        <div class="cartao">
-          <h3>🔔 Notificações</h3>
-          <p>Consulte os avisos da escola.</p>
-          <button onclick="abrirArea('Notificações')">Consultar</button>
-        </div>
-      </div>
-    </section>
+function abrirPainel() {
+  document.getElementById("inicio").classList.add("oculto");
+  document.getElementById("areaPublica").classList.add("oculto");
+  document.getElementById("painel").classList.remove("oculto");
 
-  </main>
+  document.getElementById("boasVindas").textContent =
+    "Bem-vindo(a), " + usuario.nome + "!";
 
-  <footer>
-    <p>Merenda Escolar — Sistema de organização da merenda</p>
-  </footer>
+  document.getElementById("informacaoUsuario").textContent =
+    usuario.categoria + " — Turno da " + usuario.turno;
 
-  <script>
-    function mudarTema() {
-      document.body.classList.toggle("escuro");
+  ["areaVotacao", "areaMerendeira", "areaAdmin"].forEach(id => {
+    document.getElementById(id).classList.add("oculto");
+  });
+
+  if (["Aluno", "Professor", "Funcionário"].includes(usuario.categoria)) {
+    document.getElementById("areaVotacao").classList.remove("oculto");
+    montarVotacao();
+  }
+
+  if (usuario.categoria === "Merendeira") {
+    document.getElementById("areaMerendeira").classList.remove("oculto");
+    atualizarCardapioMerendeira();
+  }
+
+  if (usuario.categoria === "Administrador") {
+    document.getElementById("areaAdmin").classList.remove("oculto");
+    mostrarFeriados();
+  }
+}
+
+// VOTAÇÃO
+function montarVotacao() {
+  const area = document.getElementById("diasVotacao");
+  area.innerHTML = "";
+
+  dias.forEach((dia, i) => {
+    const card = document.createElement("div");
+    card.className = "opcao";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = dia;
+    card.appendChild(titulo);
+
+    const votos = ler("votosMerenda", {});
+    const chave = usuario.turno + "-" + i;
+    const jaVotou = votos[chave]?.[usuario.nome];
+
+    if (jaVotou) {
+      const aviso = document.createElement("p");
+      aviso.textContent = "Seu voto neste dia: " + jaVotou;
+      card.appendChild(aviso);
+    } else {
+      opcoes[i].forEach(opcao => {
+        const botao = document.createElement("button");
+        botao.textContent = "Escolher: " + opcao;
+        botao.onclick = () => votar(i, opcao);
+        card.appendChild(botao);
+      });
     }
 
-    function escolherTurno(turno) {
-      document.getElementById("turnoEscolhido").textContent =
-        "Turno selecionado: " + turno;
+    area.appendChild(card);
+  });
+}
+
+function votar(indice, opcao) {
+  if (!confirm("Confirma seu voto em " + opcao + "?")) return;
+
+  const votos = ler("votosMerenda", {});
+  const chave = usuario.turno + "-" + indice;
+
+  if (!votos[chave]) votos[chave] = {};
+
+  if (votos[chave][usuario.nome]) {
+    alert("Você já votou neste dia.");
+    return;
+  }
+
+  votos[chave][usuario.nome] = opcao;
+  gravar("votosMerenda", votos);
+
+  alert("Voto registrado nesta demonstração!");
+  montarVotacao();
+}
+
+// RESULTADOS
+function calcularResultado(turno, indice) {
+  const votos = ler("votosMerenda", {});
+  const chave = turno + "-" + indice;
+  const registros = votos[chave] || {};
+
+  const contagem = {};
+
+  Object.values(registros).forEach(opcao => {
+    contagem[opcao] = (contagem[opcao] || 0) + 1;
+  });
+
+  const maior = Math.max(0, ...Object.values(contagem));
+
+  if (maior === 0) return "Aguardando votação";
+
+  const vencedores = Object.keys(contagem).filter(
+    opcao => contagem[opcao] === maior
+  );
+
+  if (vencedores.length > 1) return "Empate — decisão dos professores e funcionários";
+
+  return vencedores[0];
+}
+
+function publico(turno) {
+  turnoAtual = turno;
+
+  document.getElementById("inicio").classList.add("oculto");
+  document.getElementById("painel").classList.add("oculto");
+  document.getElementById("areaPublica").classList.remove("oculto");
+
+  document.getElementById("tituloPublico").textContent =
+    "📋 Cardápio — Turno da " + turno;
+
+  atualizarResultados(turno);
+}
+
+function atualizarResultados(turno) {
+  const area = document.getElementById("resultadosPublicos");
+  area.innerHTML = "";
+
+  const substituicoes = ler("substituicoesMerenda", {});
+  const feriados = ler("feriadosMerenda", []);
+
+  dias.forEach((dia, i) => {
+    const item = document.createElement("div");
+    item.className = "resultado";
+
+    const h = document.createElement("h3");
+    h.textContent = dia;
+    item.appendChild(h);
+
+    const semAula = feriados.find(f => f.dia === dia);
+
+    if (semAula) {
+      const p = document.createElement("p");
+      p.textContent = "🚫 Sem aula: " + semAula.motivo;
+      item.appendChild(p);
+    } else {
+      const substituicao = substituicoes[turno + "-" + i];
+
+      const p = document.createElement("p");
+      p.textContent = "🍽️ " + (
+        substituicao?.merenda || calcularResultado(turno, i)
+      );
+      item.appendChild(p);
+
+      if (substituicao?.motivo) {
+        const motivo = document.createElement("p");
+        motivo.textContent = "Motivo da alteração: " + substituicao.motivo;
+        item.appendChild(motivo);
+      }
     }
 
-    function abrirArea(area) {
-      alert("Você selecionou: " + area +
-        ". Esta área será desenvolvida na próxima etapa.");
-    }
-  </script>
+    area.appendChild(item);
+  });
+}
+
+// MERENDEIRAS
+function substituir() {
+  const dia = document.getElementById("diaAlteracao").value;
+  const merenda = document.getElementById("novaMerenda").value.trim();
+  const motivo = document.getElementById("motivo").value.trim();
+
+  if (!merenda || !motivo) {
+    alert("Informe a nova merenda e o motivo.");
+    return;
+  }
+
+  const indice = dias.indexOf(dia);
+  const dados = ler("substituicoesMerenda", {});
+
+  dados[usuario.turno + "-" + indice] = {
+    merenda,
+    motivo
+  };
+
+  gravar("substituicoesMerenda", dados);
+
+  alert("Substituição registrada nesta demonstração!");
+  document.getElementById("novaMerenda").value = "";
+  document.getElementById("motivo").value = "";
+
+  atualizarCardapioMerendeira();
+}
+
+function atualizarCardapioMerendeira() {
+  const area = document.getElementById("cardapioMerendeira");
+  area.innerHTML = "";
+
+  dias.forEach((dia, i) => {
+    const item = document.createElement("p");
+    item.className = "resultado";
+
+    const dados = ler("substituicoesMerenda", {});
+    const substituicao = dados[usuario.turno + "-" + i];
+
+    item.textContent = dia + ": " +
+      (substituicao?.merenda || calcularResultado(usuario.turno, i));
+
+    area.appendChild(item);
+  });
+}
+
+// CALENDÁRIO
+function registrarFeriado() {
+  const dia = document.getElementById("diaSemAula").value;
+  const motivo = document.getElementById("motivoSemAula").value.trim();
+
+  if (!motivo) {
+    alert("Informe o motivo.");
+    return;
+  }
+
+  const lista = ler("feriadosMerenda", []);
+  lista.push({ dia, motivo });
+
+  gravar("feriadosMerenda", lista);
+
+  document.getElementById("motivoSemAula").value = "";
+  mostrarFeriados();
+
+  alert("Dia registrado nesta demonstração!");
+}
+
+function mostrarFeriados() {
+  const area = document.getElementById("listaFeriados");
+  area.innerHTML = "<h3>Dias registrados:</h3>";
+
+  const lista = ler("feriadosMerenda", []);
+
+  lista.forEach(item => {
+    const p = document.createElement("p");
+    p.textContent = item.dia + " — " + item.motivo;
+    area.appendChild(p);
+  });
+}
+
+// ADMINISTRAÇÃO
+function mostrarVotos() {
+  const area = document.getElementById("dadosVotos");
+  area.innerHTML = "";
+
+  ["Manhã", "Tarde"].forEach(turno => {
+    const titulo = document.createElement("h3");
+    titulo.textContent = "Turno da " + turno;
+    area.appendChild(titulo);
+
+    dias.forEach((dia, i) => {
+      const p = document.createElement("p");
+      p.textContent = dia + ": " + calcularResultado(turno, i);
+      area.appendChild(p);
+    });
+  });
+}
+
+function limparDados() {
+  if (!confirm("Deseja apagar todos os votos e registros de demonstração?")) return;
+
+  ["votosMerenda", "substituicoesMerenda", "feriadosMerenda"].forEach(chave => {
+    localStorage.removeItem(chave);
+  });
+
+  alert("Dados de demonstração apagados.");
+  location.reload();
+}
+
+// SAÍDA
+function voltar() {
+  document.getElementById("painel").classList.add("oculto");
+  document.getElementById("areaPublica").classList.add("oculto");
+  document.getElementById("inicio").classList.remove("oculto");
+}
+
+</script>
 
 </body>
 </html>
